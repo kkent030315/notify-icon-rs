@@ -396,7 +396,7 @@ impl NotifyIcon {
     pub fn notify(&self, message: NOTIFY_ICON_MESSAGE) -> windows::core::Result<()> {
         (unsafe { Shell_NotifyIconW(message, &self.data) } != FALSE)
             .then_some(())
-            .ok_or_else(windows::core::Error::from_win32)
+            .ok_or_else(windows::core::Error::from_thread)
     }
 
     /// Adds the notification icon to the system tray.
