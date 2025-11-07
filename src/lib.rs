@@ -180,6 +180,23 @@ impl NotifyIcon {
         Self::default()
     }
 
+    /// Creates a new [NotifyIcon] instance with given `uID`.
+    ///
+    /// This is equivalent to calling [`NotifyIcon::default()`].
+    ///
+    /// # Returns
+    ///
+    /// A new [`NotifyIcon`] instance with the [`NOTIFYICONDATAW::cbSize`] field
+    /// properly initialized.
+    pub fn with_uid(uid: u32) -> NotifyIcon {
+        NotifyIcon {
+            data: NOTIFYICONDATAW {
+                uID: uid,
+                ..Default::default()
+            },
+        }
+    }
+
     /// Sets a flag in the notification icon data structure.
     ///
     /// This method uses a bitwise OR operation to add the specified flag to the
